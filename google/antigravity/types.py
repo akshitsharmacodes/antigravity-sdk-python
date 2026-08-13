@@ -33,6 +33,7 @@ import pydantic
 from google.antigravity.models import GeminiAPIEndpoint
 from google.antigravity.models import GeminiModelOptions
 from google.antigravity.models import ModelEndpoint
+from google.antigravity.models import CloudCodeEndpoint
 from google.antigravity.models import ModelTarget
 from google.antigravity.models import ModelType
 from google.antigravity.models import ServiceTier
@@ -48,6 +49,7 @@ __all__ = [
     "ModelEndpoint",
     "GeminiAPIEndpoint",
     "VertexEndpoint",
+    "CloudCodeEndpoint",
     "GeminiModelOptions",
     "ModelTarget",
     "SystemInstructionSection",

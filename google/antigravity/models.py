@@ -163,6 +163,22 @@ class VertexEndpoint(ModelEndpoint):
       )
 
 
+class CloudCodeEndpoint(ModelEndpoint):
+  """Endpoint for the Antigravity Cloud Code backend via OAuth."""
+
+  access_token: str | None = None
+  options: GeminiModelOptions | None = None
+
+  def validate_endpoint(self) -> None:
+    if self.base_url:
+      return
+
+    if not self.access_token:
+      raise ValueError(
+          "An OAuth access token is required for the Cloud Code endpoint. "
+          "Ensure you have logged in via the Antigravity CLI (agy login)."
+      )
+
 class ModelTarget(pydantic.BaseModel):
   """Configuration for a single model."""
 

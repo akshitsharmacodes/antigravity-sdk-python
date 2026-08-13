@@ -236,6 +236,13 @@ class LocalAgentConfig(BaseLocalAgentConfig):
           location=self.location,
           api_key=self.api_key,
       )
+    
+    if not self.api_key and not os.environ.get("GEMINI_API_KEY"):
+      from google.antigravity.auth import cli_credentials
+      cli_token = cli_credentials.get_cli_oauth_token()
+      if cli_token:
+        return types.CloudCodeEndpoint(access_token=cli_token)
+
     return types.GeminiAPIEndpoint(api_key=self.api_key)
 
   def _build_shorthand_models(

@@ -194,6 +194,28 @@ def build_models_proto(
             build_gemini_options_proto(m.endpoint.options)
         )
       proto.vertex_endpoint.CopyFrom(vertex_endpoint_proto)
+    elif isinstance(m.endpoint, types.CloudCodeEndpoint):
+      # Map CloudCodeEndpoint to GeminiAPIEndpoint in the proto
+      # It targets the internal routing endpoint.
+      base_url = m.endpoint.base_url or "https://daily-cloudcode-pa.googleapis.com"
+      http_headers = dict(m.endpoint.http_headers or {})
+      
+      # Set Authorization header with the OAuth token
+      if m.endpoint.access_token:
+        http_headers["Authorization"] = f"Bearer {m.endpoint.access_token}"
+
+      api_endpoint_proto = localharness_pb2.GeminiAPIEndpoint(
+          base_url=base_url,
+          http_headers=http_headers,
+          api_key="consumer-oauth", # Pass a dummy key so validation passes
+      )
+      if m.endpoint.options and m.endpoint.options.model_dump(
+          exclude_none=True
+      ):
+        api_endpoint_proto.options.CopyFrom(
+            build_gemini_options_proto(m.endpoint.options)
+        )
+      proto.gemini_api_endpoint.CopyFrom(api_endpoint_proto)
     else:
       raise ValueError(f"Unrecognized endpoint type: {type(m.endpoint)}")
     protos.append(proto)
